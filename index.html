@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un regalo para ti</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ overflow:hidden;
+ background:radial-gradient(circle,#650b3e,#17000f 75%);
+ font-family:Georgia,serif;
+ color:white;
+}
+h1{font-weight:normal;color:#ffd5e8;text-shadow:0 0 15px #ff3295}
+#app{text-align:center;width:100%;padding:15px}
+.subtitle{color:#e9a5c3;font:13px Arial}
+.stage{height:390px;position:relative;display:flex;justify-content:center;align-items:center}
+.platform{
+ position:absolute;bottom:30px;width:290px;height:55px;
+ border-radius:50%;background:linear-gradient(#ffb0d2,#a90050);
+ box-shadow:0 0 30px #ff3999;
+}
+.box{
+ position:absolute;bottom:75px;width:220px;height:155px;
+ background:linear-gradient(90deg,#a90050,#ff3995,#a90050);
+ border:2px solid #ffb4d5;border-radius:7px;
+ box-shadow:inset 0 0 20px #ffb1d5;
+}
+.ribbon{
+ position:absolute;left:90px;top:0;width:36px;height:100%;
+ background:linear-gradient(90deg,#ff9fc9,#fff,#ff8bbd);
+}
+.lid{
+ position:absolute;top:-48px;left:-8px;width:232px;height:55px;
+ border:2px solid #ffc1da;border-radius:8px;
+ background:linear-gradient(90deg,#a90050,#ff4a9e,#a90050);
+ transform-origin:10% 90%;
+ transition:transform 1.5s;
+ z-index:4;
+}
+.bow{
+ position:absolute;top:-83px;left:75px;font-size:48px;z-index:5;
+}
+.flowers{
+ position:absolute;top:-15px;left:0;width:100%;
+ font-size:42px;opacity:0;
+ transform:translateY(40px);
+ transition:1.2s .5s;
+}
+button{
+ position:absolute;bottom:-5px;z-index:8;
+ padding:14px 25px;border:1px solid #ffe1a3;
+ border-radius:30px;background:linear-gradient(135deg,#ffe9b0,#d99536);
+ color:#54132f;font-weight:bold;font-size:15px;
+}
+.card{
+ position:absolute;z-index:7;top:50%;left:50%;
+ transform:translate(-50%,-35%) scale(.5);
+ width:min(88%,350px);max-height:0;overflow:hidden;
+ opacity:0;padding:0 20px;
+ color:#68203d;text-align:center;
+ background:linear-gradient(145deg,#fff9ef,#ffe2ed);
+ border:2px solid #e8b4c8;border-radius:12px;
+ box-shadow:0 0 35px #ff6ca9;
+ transition:1s 1.7s;
+}
+.card h2{font-style:italic;color:#a0004b;font-weight:normal}
+.card p{font-size:15px;line-height:1.5}
+.card .signature{font-size:27px;font-style:italic;color:#a0004b}
+.open .lid{transform:translateY(-65px) rotate(-25deg)}
+.open .flowers{opacity:1;transform:translateY(-35px)}
+.open .card{
+ opacity:1;max-height:440px;padding:20px;
+ transform:translate(-50%,-50%) scale(1);
+}
+.open button{opacity:0;pointer-events:none}
+.hearts{position:absolute;inset:0;pointer-events:none}
+.heart{position:absolute;color:#ff83ba;animation:float 4s infinite ease-in-out}
+@keyframes float{
+ 0%,100%{transform:translateY(10px);opacity:.3}
+ 50%{transform:translateY(-35px);opacity:1}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<h1>Un regalo para ti</h1>
+<p class="subtitle">HECHO CON MUCHO CARIÑO</p>
+
+<div class="stage" id="stage">
+<div class="platform"></div>
+<div class="box">
+<div class="ribbon"></div>
+<div class="lid"></div>
+<div class="bow">🎀</div>
+<div class="flowers">🌸🌷🌺🌸</div>
+</div>
+
+<button onclick="openGift()">🗝 Presiona la llave</button>
+
+<div class="card">
+<h2>Para ti con todo mi cariño</h2>
+<p>
+No necesitas una fecha especial para recordarte lo importante que eres para mí.
+<br><br>
+Porque hay personas que llegan a nuestra vida y hacen que hasta los días más simples se conviertan en momentos especiales.
+<br><br>
+Y tú eres una de esas personas.
+</p>
+<p class="signature">♡ abby ♡</p>
+</div>
+</div>
+<p class="subtitle">Un detalle especial para ti ♡</p>
+</div>
+
+<div class="hearts">
+<span class="heart" style="left:10%;top:20%">♡</span>
+<span class="heart" style="left:85%;top:30%">♡</span>
+<span class="heart" style="left:20%;top:75%">✧</span>
+<span class="heart" style="left:75%;top:80%">♡</span>
+</div>
+
+<script>
+function openGift(){
+ document.getElementById("stage").classList.add("open");
+}
+</script>
+</body>
+</html>
