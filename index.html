@@ -4,192 +4,240 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Para Abby ❤️</title>
-
+<title>Para Abby ♡</title>
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;color:#f9edf6;
+ background:radial-gradient(ellipse at 50% 25%,#56305a,#24152f 55%,#100b19);
+ font-family:Georgia,serif;text-align:center;overflow-x:hidden
 }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Georgia, serif;
-  color: white;
-  text-align: center;
-  background: linear-gradient(135deg,#170b29,#57245f,#a34d80);
-  overflow-x: hidden;
+.wrap{max-width:700px;margin:auto;padding:35px 18px 70px}
+.kicker{font:11px Arial;letter-spacing:4px;color:#e8c879}
+h1{font-size:60px;letter-spacing:10px;color:#f8e7bf;text-shadow:0 0 25px #d8a9d4}
+h2{font-weight:normal;color:#f5dfad}
+.subtitle{color:#e9cbdc;font-style:italic}
+.panel{
+ margin:25px auto;padding:25px 18px;
+ border:1px solid #c7a76b66;border-radius:18px;
+ background:linear-gradient(145deg,#382342dd,#1b1228ed);
+ box-shadow:0 18px 55px #0007
 }
-
-main {
-  padding: 65px 20px;
-  max-width: 600px;
-  margin: auto;
+p{line-height:1.8}
+.hint{font:12px Arial;color:#d9bfd0;letter-spacing:1px}
+.hidden{display:none!important}
+.fingerprint{
+ width:150px;height:150px;margin:25px auto;border-radius:50%;
+ display:grid;place-items:center;border:1px solid #e6c879;
+ background:radial-gradient(circle,#5b4265,#21152d);
+ box-shadow:0 0 35px #d7b96c55;
+ touch-action:none;user-select:none
 }
-
-h1 {
-  font-size: 48px;
-  letter-spacing: 8px;
-  color: #ffd9ec;
-  text-shadow: 0 0 25px #ff8ac5;
+.fingerprint svg{width:85px;stroke:#e8c879;fill:none;stroke-width:1.5}
+.progress{height:5px;background:#ffffff22;border-radius:9px;max-width:220px;margin:auto;overflow:hidden}
+#bar{height:100%;width:0;background:#e8c879}
+.envelope{width:260px;height:170px;margin:30px auto;position:relative;cursor:pointer}
+.env-back{position:absolute;inset:0;background:#4b2860;border:1px solid #b89b61}
+.env-flap{
+ position:absolute;top:0;left:0;width:100%;height:100%;
+ background:#70427d;clip-path:polygon(0 0,100% 0,50% 58%);
+ transform-origin:top;transition:transform .8s;z-index:4
 }
-
-.subtitle {
-  font-size: 19px;
-  color: #f8d9ec;
+.env-front{
+ position:absolute;bottom:0;width:100%;height:100%;
+ background:#583267;clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%);z-index:3
 }
-
-.card {
-  margin-top: 45px;
-  padding: 30px 20px;
-  background: #ffffff17;
-  border: 1px solid #ffffff50;
-  border-radius: 25px;
-  backdrop-filter: blur(12px);
-  box-shadow: 0 10px 50px #0005;
+.seal{
+ position:absolute;z-index:5;left:50%;top:52%;
+ transform:translate(-50%,-50%);
+ width:35px;height:35px;border-radius:50%;
+ background:#e8c879;color:#4a2a3f;display:grid;place-items:center
 }
-
-button {
-  background: linear-gradient(135deg,#e98bbd,#a84e91);
-  border: none;
-  border-radius: 30px;
-  padding: 16px 28px;
-  color: white;
-  font-size: 17px;
-  cursor: pointer;
-  margin-top: 20px;
+.envelope.open .env-flap{transform:rotateX(180deg)}
+.letter{
+ max-width:430px;margin:auto;padding:22px;
+ background:#f8edda;color:#59384a;border-radius:5px;
+ line-height:1.8;animation:appear .8s
 }
-
-#letter {
-  display: none;
-  line-height: 1.9;
-  font-size: 18px;
-  color: #ffe5f3;
-  animation: appear 1s ease;
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.promise{
+ background:#ffffff0b;color:#f7e8d4;
+ border:1px solid #b99b6855;border-radius:12px;
+ padding:15px 8px;min-height:105px;cursor:pointer;font-family:Georgia
 }
-
-.counter {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 25px;
-}
-
-.unit {
-  background: #ffffff20;
-  padding: 15px;
-  border-radius: 15px;
-  min-width: 75px;
-}
-
-.unit strong {
-  display: block;
-  font-size: 25px;
-  color: #ffd0e9;
-}
-
-.heart {
-  position: fixed;
-  bottom: -30px;
-  color: #ffb5d8;
-  animation: float 8s linear infinite;
-  pointer-events: none;
-}
-
-@keyframes float {
-  to {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-@keyframes appear {
-  from {opacity:0; transform:translateY(15px);}
-  to {opacity:1; transform:translateY(0);}
-}
+.promise b{display:block;color:#e8c879;font-size:23px;margin-bottom:8px}
+.answer{margin-top:15px;padding:15px;border:1px solid #d7b66b55;border-radius:12px}
+.counter{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.unit{min-width:68px;padding:12px;background:#ffffff0c;border-radius:10px;font:11px Arial;color:#d9c5d5}
+.unit strong{display:block;font:25px Georgia;color:#e8c879;margin-bottom:5px}
+.heart{position:fixed;bottom:-20px;color:#efb4d4;animation:float 9s linear forwards;pointer-events:none}
+@keyframes float{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+@media(max-width:430px){.cards{grid-template-columns:1fr}.promise{min-height:65px}}
 </style>
 </head>
 
 <body>
+<main class="wrap">
 
-<main>
-  <h1>ABBY</h1>
-  <p class="subtitle">Una historia que comenzó de una manera especial</p>
+<div class="kicker">UN PEQUEÑO RECUERDO PARA ALGUIEN ESPECIAL</div>
+<h1>ABBY</h1>
+<div class="subtitle">Hay momentos que merecen quedarse para siempre</div>
 
-  <div class="card">
-    <h2>12 · 12 · 2026</h2>
-    <p>1:03 PM</p>
-    <p>El día que nos conocimos ❤️</p>
+<section class="panel" id="unlock">
+<div class="kicker">ACCESO ESPECIAL</div>
+<h2>Para ti, mi cariño</h2>
+<p class="hint">Mantén presionada la huella para abrir tu sorpresa</p>
 
-    <h3>Desde aquel momento...</h3>
+<div class="fingerprint" id="finger">
+<svg viewBox="0 0 100 100">
+<path d="M50 12c-20 0-34 15-34 34M50 21c-15 0-26 11-26 26M50 30c-10 0-18 8-18 18"/>
+<path d="M50 12c20 0 34 15 34 34M50 21c15 0 26 11 26 26M50 30c10 0 18 8 18 18"/>
+<path d="M32 50c0 22-7 27-7 38M41 50c0 30-4 35-4 42M50 47c0 35 0 40 0 45M59 50c0 28 4 34 4 42M68 50c0 20 7 28 7 37"/>
+</svg>
+</div>
 
-    <div class="counter">
-      <div class="unit"><strong id="days">0</strong>Días</div>
-      <div class="unit"><strong id="hours">0</strong>Horas</div>
-      <div class="unit"><strong id="minutes">0</strong>Minutos</div>
-      <div class="unit"><strong id="seconds">0</strong>Segundos</div>
-    </div>
+<div class="progress"><div id="bar"></div></div>
+<p class="hint" id="status">Tu sorpresa está esperando...</p>
+</section>
 
-    <button onclick="openLetter()">Abrir mi carta ❤️</button>
+<section class="panel hidden" id="surprise">
+<div class="kicker">12 DE DICIEMBRE DE 2026 · 1:03 PM</div>
+<h2>Una fecha para recordar</h2>
+<p>El día en que nos conocimos</p>
 
-    <div id="letter">
-      <h2>Para Abby</h2>
-      Hay personas que llegan a nuestra vida
-      y hacen que los días sean más especiales.
+<div class="envelope" id="envelope">
+<div class="env-back"></div>
+<div class="env-flap"></div>
+<div class="env-front"></div>
+<div class="seal">♡</div>
+</div>
 
-      <p>Me alegra mucho que nuestros caminos se hayan encontrado.</p>
+<p class="hint" id="envhint">Toca el sobre para abrir tu carta</p>
 
-      <p>Quiero que esta pequeña página sea un recuerdo
-      de aquel 12 de diciembre.</p>
+<article class="letter hidden" id="letter">
+<h2>Para Abby ♡</h2>
+<p>Desde que nos conocimos, el 12 de diciembre, tenemos una fecha que ya forma parte de nuestra historia.</p>
+<p>Quise preparar este pequeño detalle para recordarte lo bonito que es coincidir con alguien especial.</p>
+<p>Que este sea el comienzo de muchos recuerdos bonitos.</p>
+<p><i>Con mucho cariño ♡</i></p>
+</article>
+</section>
 
-      <h2>Con cariño ❤️</h2>
-    </div>
-  </div>
+<section class="panel hidden" id="extras">
+<div class="kicker">UN DETALLE MÁS</div>
+<h2>Tres promesas para nuestro camino</h2>
 
-  <p style="margin-top:40px;color:#f5c9df">
-    Una fecha, un recuerdo y una historia por escribir...
-  </p>
+<div class="cards">
+<button class="promise" data-answer="Prometo escucharte y tomar en cuenta lo que sientes.">
+<b>♡</b>¿Una promesa?
+</button>
+<button class="promise" data-answer="Prometo cuidar los pequeños momentos y convertirlos en recuerdos.">
+<b>✧</b>¿Un recuerdo?
+</button>
+<button class="promise" data-answer="Prometo celebrar tus logros y apoyarte en tus sueños.">
+<b>∞</b>¿Un deseo?
+</button>
+</div>
+
+<div class="answer" id="answer">
+Toca cada tarjeta para descubrir su mensaje
+</div>
+</section>
+
+<section class="panel hidden" id="time">
+<div class="kicker">DESDE QUE NUESTRAS HISTORIAS SE ENCONTRARON</div>
+<h2>Nuestro tiempo</h2>
+<div class="counter">
+<div class="unit"><strong id="days">0</strong>DÍAS</div>
+<div class="unit"><strong id="hours">0</strong>HORAS</div>
+<div class="unit"><strong id="minutes">0</strong>MINUTOS</div>
+<div class="unit"><strong id="seconds">0</strong>SEGUNDOS</div>
+</div>
+</section>
+
 </main>
 
 <script>
-const start = new Date("2026-12-12T13:03:00-06:00");
+const finger=document.getElementById('finger');
+const bar=document.getElementById('bar');
+const status=document.getElementById('status');
+let holdStart=0,raf=0,unlocked=false;
 
-function updateCounter() {
-  let diff = Math.max(0, Date.now() - start.getTime());
-
-  document.getElementById("days").textContent =
-    Math.floor(diff / 86400000);
-
-  document.getElementById("hours").textContent =
-    Math.floor(diff / 3600000) % 24;
-
-  document.getElementById("minutes").textContent =
-    Math.floor(diff / 60000) % 60;
-
-  document.getElementById("seconds").textContent =
-    Math.floor(diff / 1000) % 60;
+function stopHold(){
+ if(unlocked)return;
+ holdStart=0;
+ cancelAnimationFrame(raf);
+ bar.style.width='0%';
+ status.textContent='Mantén presionada la huella para abrir tu sorpresa';
 }
 
-function openLetter() {
-  document.getElementById("letter").style.display = "block";
+function holdStep(){
+ if(!holdStart||unlocked)return;
+ const pct=Math.min(100,(performance.now()-holdStart)/1800*100);
+ bar.style.width=pct+'%';
+
+ if(pct>=100){
+  unlocked=true;
+  status.textContent='Acceso desbloqueado ♡';
+  document.getElementById('surprise').classList.remove('hidden');
+  document.getElementById('extras').classList.remove('hidden');
+  document.getElementById('time').classList.remove('hidden');
+  document.getElementById('unlock').classList.add('hidden');
+  document.getElementById('surprise').scrollIntoView({behavior:'smooth'});
+  return;
+ }
+ raf=requestAnimationFrame(holdStep);
 }
 
-setInterval(updateCounter, 1000);
-updateCounter();
+finger.addEventListener('pointerdown',e=>{
+ e.preventDefault();
+ holdStart=performance.now();
+ status.textContent='Sigue presionando...';
+ raf=requestAnimationFrame(holdStep);
+});
 
-function createHeart() {
-  const heart = document.createElement("div");
-  heart.className = "heart";
-  heart.textContent = "♥";
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = (12 + Math.random()*20) + "px";
-  document.body.appendChild(heart);
-  setTimeout(() => heart.remove(), 8000);
+['pointerup','pointerleave','pointercancel'].forEach(ev=>{
+ finger.addEventListener(ev,stopHold);
+});
+
+const envelope=document.getElementById('envelope');
+
+envelope.addEventListener('click',()=>{
+ envelope.classList.toggle('open');
+ const opened=envelope.classList.contains('open');
+ document.getElementById('letter').classList.toggle('hidden',!opened);
+ document.getElementById('envhint').textContent=
+ opened?'Tu carta especial ♡':'Toca el sobre para abrir tu carta';
+});
+
+document.querySelectorAll('.promise').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  document.getElementById('answer').textContent=btn.dataset.answer;
+ });
+});
+
+const start=new Date('2026-12-12T13:03:00-06:00').getTime();
+
+function tick(){
+ let d=Math.max(0,Date.now()-start);
+ document.getElementById('days').textContent=Math.floor(d/86400000);
+ document.getElementById('hours').textContent=Math.floor(d/3600000)%24;
+ document.getElementById('minutes').textContent=Math.floor(d/60000)%60;
+ document.getElementById('seconds').textContent=Math.floor(d/1000)%60;
 }
+tick();
+setInterval(tick,1000);
 
-setInterval(createHeart, 500);
+setInterval(()=>{
+ const h=document.createElement('span');
+ h.className='heart';
+ h.textContent='♡';
+ h.style.left=Math.random()*100+'vw';
+ h.style.fontSize=12+Math.random()*18+'px';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),9000);
+},650);
 </script>
-
 </body>
 </html>
